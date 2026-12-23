@@ -1,0 +1,25 @@
+:root { color-scheme: light dark; --fg: #1a1a1a; --bg: #fdfdfd; --muted: #555; --accent: #0b5cad; --line: #c8c8c8; --danger: #a40000; }
+@media (prefers-color-scheme: dark) { :root { --fg: #eee; --bg: #141414; --muted: #b5b5b5; --accent: #7fb6ff; --line: #444; --danger: #ff8a8a; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+a { color: var(--accent); }
+a:focus, button:focus, input:focus, select:focus, textarea:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 8px; top: 8px; background: var(--bg); padding: 4px; }
+header { border-bottom: 1px solid var(--line); padding: 8px 16px; }
+.brand { font-weight: 700; margin: 0; } .brand span { font-weight: 400; color: var(--muted); font-size: 0.9em; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 16px; padding: 0; margin: 6px 0; }
+nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+main { padding: 8px 16px 48px; max-width: 70rem; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+form.inline { display: inline-block; margin: 2px 6px 2px 0; }
+form.stack { display: flex; flex-direction: column; gap: 6px; max-width: 40rem; margin-bottom: 12px; }
+label { font-weight: 600; }
+input, select, textarea, button { font: inherit; padding: 6px 8px; }
+button { cursor: pointer; border: 1px solid var(--accent); background: transparent; color: var(--accent); border-radius: 4px; }
+.danger button { border-color: var(--danger); color: var(--danger); }
+.check { display: flex; gap: 8px; align-items: flex-start; } .check label { font-weight: 400; }
+.hint { color: var(--muted); font-size: 0.95em; }
+.flash { border-left: 4px solid var(--accent); padding: 6px 10px; }
+.disclosure { border: 2px solid var(--accent); padding: 4px 14px; border-radius: 6px; }
+code { overflow-wrap: anywhere; }
