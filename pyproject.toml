@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neo-local-companion"
+version = "0.1.0"
+description = "Neo: a local-first companion with inspectable, reviewable memory (Ollama + SQLite)."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Neo contributors" }]
+requires-python = ">=3.10"
+dependencies = [
+    "sqlite-vec>=0.1.6",
+    "keyring>=24",
+    "tomli>=2.0; python_version < '3.11'",
+]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+neo = "neo.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+neo = ["static/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
